@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الأنشطة الداعمة</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+      transition: background-color 0.5s ease;
+      margin: 0;
+      padding-top: 60px; /* حتى لا يغطي الشريط العلوي المحتوى */
+    }
+    /* الشريط العلوي */
+    .navbar {
+      width: 100%;
+      background-color: #2c3e50;
+      display: flex;
+      justify-content: center;
+      flex-direction: row-reverse; /* يعكس الترتيب ليظهر الرئيسية على اليسار */
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+    .navbar a {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s, border-bottom 0.3s;
+    }
+    .navbar a:hover {
+      background-color: #1abc9c;
+    }
+    .navbar a.active {
+      background-color: #e67e22;
+      border-bottom: 3px solid #fff; /* خط تحت القسم النشط */
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+    .mood-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px auto;
+      gap: 15px;
+      max-width: 600px;
+    }
+    .mood-box {
+      padding: 20px;
+      border-radius: 10px;
+      background: #ddd;
+      cursor: pointer;
+      transition: 0.3s;
+      min-width: 100px;
+    }
+    .mood-box:hover {
+      background: #ffc;
+      transform: scale(1.05);
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    /* زر مميز */
+    #confirmBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background 0.3s;
+    }
+    #confirmBtn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #d35400, #e67e22);
+    }
+    /* زر النشاط الإضافي */
+    #actionBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #1abc9c, #16a085);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background 0.3s;
+      display: none;
+    }
+    #actionBtn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #16a085, #1abc9c);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+  <!-- الشريط العلوي -->
+  <div class="navbar">
+    <a href="index.html">الصفحة الرئيسية</a>
+    <a href="project.html">عن المشروع</a>
+    <a href="complex.html">العقد النفسية</a>
+    <a href="family.html">الأسرة والمشاعر</a>
+    <a href="solutions.html">التوعية و الحلول</a>
+    <a href="activities.html" class="active">الأنشطة الداعمة</a>
+    <a href="interaction.html">التفاعل</a>
+  </div>
+
+  <h2>كيف تشعر الآن؟</h2>
+  <div class="mood-container">
+    <div class="mood-box" data-mood="sad">😔 حزين</div>
+    <div class="mood-box" data-mood="stressed">😣 متوتر</div>
+    <div class="mood-box" data-mood="angry">😡 غاضب</div>
+    <div class="mood-box" data-mood="empty">😶 فارغ</div>
+    <div class="mood-box" data-mood="afraid">😟 خائف</div>
+    <div class="mood-box" data-mood="calm">🙂 هادئ</div>
+  </div>
+
+  <button id="confirmBtn">تأكيد الاختيار</button>
+  <div id="message"></div>
+  <button id="actionBtn"></button>
+
+  <script>
+  document.addEventListener("click", function() {
+    const audio = document.getElementById("bgMusic");
+    if (audio.paused) {
+      audio.play();
+    }
+  });
+    let selectedMood = null;
+
+    const moods = {
+      sad: {
+        bg: "#a3c4f3",
+        msg: "الحزن شعور طبيعي، لا يعني أنك ضعيف. خذ وقتك كما تحتاج.",
+        btn: "تنفس معي"
+      },
+      stressed: {
+        bg: "#b0bec5",
+        msg: "التوتر مؤقت، حاول أن تهدأ وتأخذ نفسًا عميقًا.",
+        btn: "دقيقة هدوء"
+      },
+      angry: {
+        bg: "#ffcccc",
+        msg: "الغضب شعور طبيعي، لكن حاول التعبير عنه بطريقة آمنة.",
+        btn: "تفريغ المشاعر"
+      },
+      empty: {
+        bg: "#eeeeee",
+        msg: "الشعور بالفراغ لا يعني أنك بلا قيمة، فقط أنت بحاجة لراحة.",
+        btn: "اكتب ما بداخلك"
+      },
+      afraid: {
+        bg: "#d1c4e9",
+        msg: "الخوف شعور طبيعي، لكنه لا يحدد مستقبلك.",
+        btn: "رسالة طمأنينة"
+      },
+      calm: {
+        bg: "#c8e6c9",
+        msg: "هدوؤك قوة… استمر بهذا التوازن الجميل.",
+        btn: "حافظ على هذا الشعور"
+      }
+    };
+
+    document.querySelectorAll(".mood-box").forEach(box => {
+      box.addEventListener("click", () => {
+        selectedMood = box.dataset.mood;
+      });
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      if (selectedMood) {
+        document.body.style.backgroundColor = moods[selectedMood].bg;
+        document.getElementById("message").innerText = moods[selectedMood].msg;
+        const actionBtn = document.getElementById("actionBtn");
+        actionBtn.innerText = moods[selectedMood].btn;
+        actionBtn.style.display = "inline-block";
+      } else {
+        alert("اختر شعورًا أولاً!");
+      }
+    });
+  </script>
+</body>
+</html>
